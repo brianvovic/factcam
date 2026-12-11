@@ -6,7 +6,7 @@
     'nav.features': 'Tính năng', 'nav.trades': 'Ngành nghề', 'nav.pricing': 'Bảng giá', 'nav.verify': 'Kiểm tra ảnh', 'nav.help': 'Trợ giúp', 'nav.privacy': 'Quyền riêng tư',
     'hero.pill': 'Ảnh bằng chứng có xác minh', 'hero.title': 'Ảnh bằng chứng <em>không thể chối cãi.</em>',
     'hero.lead': 'Mỗi ảnh được đóng dấu giờ chuẩn, địa chỉ chính xác và GPS ngay trên ảnh, kèm dấu vân tay chống chỉnh sửa. Khi khách nói “chưa nhận hàng” hay “trước đó không hư”, bạn có bằng chứng.',
-    'hero.play': 'Sắp có trên', 'hero.ios': 'Sắp có trên', 'hero.verify': 'Kiểm tra một ảnh',
+    'hero.get': 'Tải trên', 'hero.ios': 'Sắp có trên', 'hero.verify': 'Kiểm tra một ảnh',
     'trust.offline': 'Chạy không cần mạng', 'trust.account': 'Không cần tài khoản', 'trust.private': 'Ảnh không rời máy', 'trust.lang': '19 ngôn ngữ',
     'float.time': 'Giờ đã xác minh', 'float.time2': 'mạng + vệ tinh', 'float.addr': 'Số nhà ±1', 'float.addr2': 'sửa trong 1 chạm', 'float.hash': 'SHA-256', 'float.hash2': 'chống chỉnh sửa',
     'how.eyebrow': 'Cách hoạt động', 'how.title': 'Ba bước, chưa tới 3 giây', 'how.sub': 'Không menu rườm rà. Mở app là chụp, tem bạn thấy chính là tem được lưu.',
