@@ -24,9 +24,9 @@
 
 <main class="wrap doc">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective December 5, 2026 · applies to the FactCam app for Android and iOS and this website</p>
+  <p class="meta">Effective December 12, 2026 · applies to the FactCam app for Android and iOS and this website</p>
 
-  <p class="note"><strong>In short:</strong> your photos, videos, signatures and locations stay on your phone. We have no servers that receive them and no user accounts. The free version shows ads from Google AdMob; FactCam Pro shows none.</p>
+  <p class="note"><strong>In short:</strong> your photos, videos, signatures and locations stay on your phone. There are no user accounts. Only if you turn on “Online photo codes” does the app send us an encrypted record of each new photo (not the photo itself), which we cannot read. Only if your team uses an online room does the app send encrypted small copies of photos taken for team jobs, which we cannot open either. The free version shows ads from Google AdMob; FactCam Pro shows none.</p>
 
   <h2>1. Who we are</h2>
   <p>FactCam is made by an independent developer (“we”). Contact: <a href="mailto:contact@factcam.pro">contact@factcam.pro</a>.</p>
@@ -40,15 +40,20 @@
     <li><strong>Settings</strong>, such as the name or logo on your stamp.</li>
     <li><strong>An error log</strong> of app problems (no photos or locations). It leaves the phone only if you tap “Send diagnostic report” and choose how to send it.</li>
   </ul>
-  <p>Nothing in this list is sent to us. It leaves your phone only when you share it yourself, for example a photo, a PDF report or a backup ZIP through your phone’s share menu.</p>
+  <p>Nothing in this list is sent to us, except what section 3 describes for “Online photo codes” and online team rooms, if you use them. It leaves your phone only when you share it yourself, for example a photo, a PDF report or a backup ZIP through your phone’s share menu.</p>
 
   <h2>3. Services the app contacts</h2>
   <table>
     <tr><th>Service</th><th>Why</th><th>What it receives</th></tr>
-    <tr><td>Address lookup: your phone’s map service (Google on Android; Apple on iPhone, or Google Maps Platform where the app is configured for it)</td><td>Turn GPS coordinates into a street address</td><td>Coordinates of where you are taking the photo, under <a href="https://www.apple.com/legal/privacy/">Apple’s</a> or <a href="https://policies.google.com/privacy">Google’s</a> privacy policy</td></tr>
+    <tr><td>Address lookup: your phone’s map service (Google on Android; Apple on iPhone, or Google Maps Platform where the app is configured for it)</td><td>Turn GPS coordinates into a street address, or find the address you type for a team job</td><td>Coordinates of where you are taking the photo, or the address you type, under <a href="https://www.apple.com/legal/privacy/">Apple’s</a> or <a href="https://policies.google.com/privacy">Google’s</a> privacy policy</td></tr>
     <tr><td>Public internet time servers (time.google.com, time.cloudflare.com, pool.ntp.org)</td><td>Check that the photo time is correct</td><td>A standard time request; no personal data besides your IP address</td></tr>
     <tr><td>This website (GitHub Pages)</td><td>Download a small settings file (free limits, update notices) a few times a day</td><td>A standard web request; GitHub may log your IP address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>)</td></tr>
     <tr><td>MET Norway weather service (api.met.no), only if you turn on “Weather” in the stamp designer</td><td>Print the temperature and sky on the stamp</td><td>Your position rounded to about 1 km (two decimals), no identifier besides your IP address (<a href="https://www.met.no/en/About-us/privacy">MET Norway privacy</a>). Weather data © MET Norway, CC BY 4.0.</td></tr>
+    <tr><td>FactCam registry (hosted by Cloudflare), only if you turn on “Online photo codes”</td><td>Let people who hold your photo check its time, place and picture</td><td>For each photo: the capture time, GPS position, address, file fingerprint and a coarse fingerprint of the picture, encrypted on your phone with a key made from the code printed on the photo. We store it with the time it arrived and cannot read it; <strong>anyone who has the photo or its code can</strong>. The photo itself is never sent. The server sees your IP address to limit abuse and does not store it with the record (<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy</a>). On Android, Google Play may confirm that the app is genuine (<a href="https://policies.google.com/privacy">Google privacy policy</a>). A one-way fingerprint of many records together is written to the public Bitcoin ledger through OpenTimestamps; it contains no personal data and cannot be removed.</td></tr>
+    <tr><td>FactCam team room (hosted by Cloudflare), only if a manager turns the room on and you join it</td><td>Bring team job photos to the manager’s board and jobs to the team</td><td>Encrypted on your phone before sending: a small copy of each photo taken for a team job or sent by you, its time, place, job and the name you typed; the full-size photo only if the manager asks for it. The keys are only on the team’s phones and the computers the manager connects, so <strong>we cannot open any of it; the manager and those computers can</strong>. What the server can read: random room and device numbers, who is manager or member, sizes, counts and arrival times, and your IP address to limit abuse (not stored with the room). Photos for yourself are never sent, nor is your position when you are not taking a photo. If the manager buys the team plan, the room also stores the anonymous store user ID of that subscription, so our server can check with RevenueCat that it is active.</td></tr>
+    <tr><td>Firebase Cloud Messaging (Google), only in a team room and only if you allow notifications</td><td>Tell your phone that new jobs, photos or a request for an original are waiting, and show the number on the app icon</td><td>A push address of this app on your phone, which our server keeps with your room device number and the app’s language. The note itself says only “new jobs”, “new photos” or similar, never names, places, jobs or pictures: those are still opened on your phone (<a href="https://firebase.google.com/support/privacy">Firebase privacy</a>). Turning notifications off for FactCam, or leaving the room, stops them; leaving deletes the push address.</td></tr>
+    <tr><td>Client links and the <a href="../board/">team board</a> on this website</td><td>Show chosen photos to a client, or the whole board on the manager’s computer</td><td>Your browser downloads encrypted data and opens it on your device; the key is in the part of the link that browsers do not send to us. <strong>Anyone who has a client link can see its photos</strong> until it ends. A connected computer keeps its key in that browser until the manager removes it. If a client confirms the work, the name they type is encrypted for the team.</td></tr>
+    <tr><td>The <a href="../verify/">check page</a> of this website</td><td>Look up a code and check a photo</td><td>Photos are read in your browser and never uploaded. Entering a code sends our registry a value derived from it, not the code. “Confirm on Bitcoin” asks blockstream.info for a public block.</td></tr>
     <tr><td>Google Drive (FactCam Pro, only if you connect it)</td><td>Copy your proofs into a “FactCam” folder in <em>your own</em> Google Drive</td><td>Your photos, videos and their details go straight from your phone to your Google account; FactCam has no copy. The app uses the limited <code>drive.file</code> permission, so it can only see files it created. Disconnect any time in Settings or at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> (<a href="https://policies.google.com/privacy">Google privacy policy</a>).</td></tr>
     <tr><td>This website (factcam.pro/fonts), only while you create a text logo</td><td>Download the display font you pick, once</td><td>A standard web request; your logo text is drawn on the phone and never sent. Fonts: SIL Open Font License.</td></tr>
     <tr><td>Team packs (.factcam files)</td><td>Send your proofs to your manager</td><td>Only when you tap “Send to team”: the file goes through the chat or e-mail app you choose (Zalo, Telegram, WhatsApp…), under that app’s privacy policy. FactCam has no copy.</td></tr>
@@ -69,13 +74,16 @@
   </ul>
 
   <h2>6. Keeping and deleting data</h2>
-  <p>Proofs stay on your phone until you delete them. Deleted proofs go to “Recently deleted” for 30 days, and you can set automatic clean-up in Settings. Uninstalling the app removes all app data; copies you saved to your photo library stay there until you delete them. Because we hold no copy of your data, there is nothing for us to delete or export on request, but we are happy to help: write to us.</p>
+  <p>Proofs stay on your phone until you delete them. Deleted proofs go to “Recently deleted” for 30 days, and you can set automatic clean-up in Settings. Uninstalling the app removes all app data; copies you saved to your photo library stay there until you delete them. We hold no copy of your photos.</p>
+  <p>Online photo code records stay on our server until you delete them: one by one in the photo’s details, or all at once in the stamp designer. Deleting a photo or uninstalling the app does not delete its online record, and only the phone that made a record can delete it, so delete the records first if you want them gone. If you still have the photo’s full code, write to us and we will delete its record.</p>
+
+  <p>Team rooms: in free rooms photos stay online for the number of days shown in the app (30). With the team plan they stay online while the plan runs, each photo for one year at most, and 30 more days after it ends; then they are deleted from our server. Full-size photos a manager asked for stay at most 7 days, and client links until their end date. You can take back a single photo from its details. Leaving the team deletes your photos online; turning the room off deletes everything in it; a free room nobody has used for 180 days is deleted, as is a room nobody ever joined after 30 days. Our host’s automatic backups expire within 30 days. Photos a manager or client has already received or saved stay with them.</p>
 
   <h2>7. Children</h2>
   <p>FactCam is a work tool for adults and is not directed to children under 13 (or the minimum age in your country).</p>
 
   <h2>8. Your rights</h2>
-  <p>Depending on where you live (for example under the GDPR or US state privacy laws) you may have the right to access, correct, delete or object to processing of your personal data. For data held by Google, Apple or RevenueCat, use their tools or contact them. For anything else, contact us.</p>
+  <p>Depending on where you live (for example under the GDPR or US state privacy laws) you may have the right to access, correct, delete or object to processing of your personal data. In a team room your employer or manager decides which photos are collected and why, so ask them first; we cannot open the room’s content. For data held by Google, Apple or RevenueCat, use their tools or contact them. For anything else, contact us.</p>
 
   <h2>9. Changes</h2>
   <p>We will update this page when the app changes, and change the date at the top. Significant changes will also be announced in the app.</p>
@@ -88,7 +96,7 @@
     <tr><th>Category</th><th>Free version</th><th>Pro</th></tr>
     <tr><td>Data used to track you</td><td>Device ID (advertising), via AdMob</td><td>None</td></tr>
     <tr><td>Data linked to you</td><td>None</td><td>None</td></tr>
-    <tr><td>Data not linked to you</td><td>Purchase history (RevenueCat), coarse location and diagnostics used by AdMob</td><td>Purchase history (RevenueCat)</td></tr>
+    <tr><td>Data not linked to you</td><td>Purchase history (RevenueCat), coarse location and diagnostics used by AdMob; precise location only with “Online photo codes” turned on, and photos, name and precise location only in an online team room (all encrypted, unreadable to us)</td><td>Purchase history (RevenueCat); the same optional encrypted data as the free version</td></tr>
   </table>
 </main>
 

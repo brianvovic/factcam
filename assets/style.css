@@ -204,6 +204,17 @@ textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
 .checklist .s.ok { color: var(--ok); }
 .checklist .s.bad { color: var(--bad); }
 .checklist .s.warn { color: var(--warn); }
+.res.warn { border-color: rgba(217, 119, 6, .5); }
+.res.one { grid-template-columns: 1fr; }
+.shot { position: relative; align-self: start; border-radius: 14px; overflow: hidden; }
+.shot img { display: block; width: 100%; }
+.shot i { position: absolute; border: 3px solid var(--bad); border-radius: 6px; box-shadow: 0 0 0 2px #fff; }
+.code-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.code-form input { flex: 1 1 240px; min-width: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); padding: 11px 14px; font: 700 16px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.code-form input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.kv .btn.small { min-height: 34px; margin: 6px 6px 0 0; }
+.kv .s.ok { color: var(--ok); }
+.kv .s.bad { color: var(--bad); }
 .empty-state { text-align: center; color: var(--muted); padding: 30px 10px; border: 1px dashed var(--line); border-radius: 20px; }
 .hidden { display: none !important; }
 

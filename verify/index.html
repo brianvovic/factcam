@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verify a Proof Photo – FactCam</title>
-<meta name="description" content="Check that a proof photo, video or backup has not been edited, and read its capture time and GPS. Runs entirely in your browser; files are never uploaded.">
+<meta name="description" content="Check a FactCam photo, video or backup, and read its capture time and GPS. Files are read in your browser and never uploaded.">
 <meta name="theme-color" content="#0b1018">
 <link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/site.js?v=4" defer></script>
-<script src="../assets/verify.js" defer></script>
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script src="../assets/site.js?v=5" defer></script>
+<script src="../assets/verify.js?v=2" defer></script>
+<script src="../assets/online.js" type="module"></script>
 </head>
 <body>
 <header class="top">
@@ -28,8 +29,19 @@
   <div class="no-print" style="max-width:780px">
     <span class="eyebrow">FactCam Verify</span>
     <h1 style="font-size:clamp(32px,4.4vw,46px);letter-spacing:-1px;line-height:1.08;margin:8px 0 10px" data-i18n="v.title">Verify a proof photo</h1>
-    <p class="muted" style="font-size:18px;margin:0 0 26px" data-i18n="v.lead">Confirm a photo or video has not been edited since it was taken, and read the time and GPS stored inside. Runs entirely on this device – files are never uploaded.</p>
+    <p class="muted" style="font-size:18px;margin:0 0 26px" data-i18n="v.lead">Compare a photo or video with its proof, and read the time and GPS stored inside. Files are read on this device and never uploaded.</p>
   </div>
+
+  <div class="panel hidden no-print" data-online style="margin-bottom:18px">
+    <h3 data-i18n="o.title">Check by the code on the photo</h3>
+    <p class="hint" data-i18n="o.hint">Enter the 18-character code next to “ID” on the stamp, or scan the QR code. It also works for photos sent through chat apps.</p>
+    <form id="code-form" class="code-form">
+      <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="90" placeholder="7F3A29C1-K7QMP-X42TD" aria-label="Code">
+      <button class="btn small" type="submit" data-i18n="o.go">Check</button>
+    </form>
+    <p id="code-bad" class="hint hidden" role="alert" style="margin:10px 0 0" data-i18n="o.bad">This is not a full code. It has 18 characters, for example 7F3A29C1-K7QMP-X42TD.</p>
+  </div>
+  <div id="online-result" class="results" aria-live="polite" style="margin-bottom:18px"></div>
 
   <div class="tool">
     <div class="panel">
@@ -56,7 +68,9 @@
 
   <div class="doc no-print" style="padding:40px 0 0">
     <h2 data-i18n="v.how">How it works</h2>
-    <p data-i18n="v.how1">When the app saves a proof it records a SHA-256 fingerprint of the file. Changing even one pixel gives a completely different fingerprint. If the fingerprint of the file you have matches the one in the proof text, the file is exactly what the app saved.</p>
+    <p data-i18n="v.how1">When the app saves a proof it records a SHA-256 fingerprint of the file. Changing even one pixel gives a completely different fingerprint. If the fingerprint of the file you have equals the one in the proof text, it is the same file that text describes.</p>
+    <p data-i18n="v.how3">A matching text alone does not show who wrote the text or when: someone who edits a photo can also write a new text. For a photo from another person, rely on the original kept on the phone that took it, or on an online code.</p>
+    <p class="hidden" data-online data-i18n="o.how">With an online code, the phone registers the time, the place and a coarse fingerprint of the picture when the photo is taken. Our server adds its own arrival time and cannot read the rest. The fingerprints are also written to the Bitcoin ledger, so even FactCam cannot change or backdate a record. It shows what the phone recorded at that moment, not that the scene in front of the camera was real.</p>
     <p data-i18n="v.how2">Messaging apps (WhatsApp, Zalo, Messenger, e-mail “reduce size”) often re-compress photos, which changes the fingerprint even though nobody edited the picture. Ask for the file shared as a document, or from the app’s PDF/ZIP export, when you need a match.</p>
   </div>
 </main>

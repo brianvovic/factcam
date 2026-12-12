@@ -1,6 +1,7 @@
 // Proof verifier. Everything runs in this browser: files are read with the
 // File API, hashed with WebCrypto, ZIPs are unpacked with
 // DecompressionStream. Nothing is uploaded; this script makes no requests.
+// Online photo codes live in online.js (window.siteOnline).
 (() => {
   const $ = (id) => document.getElementById(id);
   const T = (k, en) => (window.siteT ? window.siteT(k, en) : en);
@@ -172,7 +173,7 @@
     let verdict = 'info';
     if (exp && exp.sha) {
       const same = exp.sha === item.hash;
-      checks.push([same ? 'ok' : 'bad', same ? T('c.hashok', 'Fingerprint matches the proof') : T('c.hashbad', 'Fingerprint is different – the file was changed or re-compressed')]);
+      checks.push([same ? 'ok' : 'bad', same ? T('c.hashok', 'Same fingerprint as in the proof text or backup') : T('c.hashbad', 'Fingerprint is different – the file was changed or re-compressed')]);
       verdict = same ? 'ok' : 'bad';
     } else {
       checks.push(['warn', T('c.nohash', 'No fingerprint to compare – paste the proof text or add the backup ZIP')]);
@@ -213,10 +214,18 @@
       if (it.pending) return `<div class="res"><div class="thumb empty">…</div><div><h4>${esc(it.name)}</h4><p class="muted">${esc(T('v.checking', 'Checking…'))}</p></div></div>`;
       if (it.error) return `<div class="res bad"><div class="thumb empty">!</div><div><h4>${esc(it.name)}</h4><p>${esc(it.error)}</p></div></div>`;
       const r = evaluate(it, blocks);
+      const on = it.online && it.online.status !== 'nocode' ? window.siteOnline.verdict(it.online) : null;
+      // An online record weighs more than a text that came with the photo.
+      if (on && it.online.status === 'found' && (on[0] === 'bad' || on[0] === 'ok')) {
+        r.verdict = on[0];
+        r.checks = r.checks.filter(([s]) => s !== 'warn' && !(on[0] === 'ok' && !it.online.match.exact && s === 'bad'));
+      }
       if (r.verdict === 'ok') ok++;
       if (r.verdict === 'bad') bad++;
-      const chip = r.verdict === 'ok'
-        ? `<span class="chip ok">✓ ${esc(T('v.match', 'Match – file unchanged'))}</span>`
+      const chip = on
+        ? `<span class="chip ${on[0]}">${on[0] === 'ok' ? '✓ ' : on[0] === 'bad' ? '✕ ' : ''}${esc(on[1])}</span>`
+        : r.verdict === 'ok'
+        ? `<span class="chip ok">✓ ${esc(T('v.match', 'Same file as in the proof text'))}</span>`
         : r.verdict === 'bad'
           ? `<span class="chip bad">✕ ${esc(T('v.nomatch', 'Does not match the proof'))}</span>`
           : `<span class="chip info">${esc(T('v.nohash', 'Fingerprint calculated'))}</span>`;
@@ -232,7 +241,9 @@
       if (e.proofId) rows.push([T('r.id', 'Proof ID'), esc(e.proofId)]);
       if (e.description) rows.push([T('r.details', 'Details'), esc(e.description)]);
       const thumb = it.url ? `<img class="thumb" src="${it.url}" alt="">` : `<div class="thumb empty">${it.kind === 'video' ? '▶ MP4' : '—'}</div>`;
-      return `<div class="res ${r.verdict}">${thumb}<div><h4>${chip}</h4>
+      const shot = it.online && it.url ? window.siteOnline.shot(it.online, it.url) : '';
+      return `<div class="res ${r.verdict}">${shot || thumb}<div><h4>${chip}</h4>
+        ${it.online ? window.siteOnline.html(it.online) : ''}
         <ul class="checklist">${r.checks.map(([s, txt]) => `<li><span class="s ${s}">${s === 'ok' ? '✓' : s === 'bad' ? '✕' : '!'}</span><span>${txt}</span></li>`).join('')}</ul>
         <table class="kv">${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v}</td></tr>`).join('')}</table></div></div>`;
     }).join('');
@@ -253,7 +264,9 @@
       item.kind = type.startsWith('video') || /\.mp4$/i.test(file.name) ? 'video' : 'image';
       if (item.kind === 'image') {
         try { item.exif = readExif(buf); } catch (_) { item.exif = null; }
-        item.url = URL.createObjectURL(new Blob([buf], { type: type || 'image/jpeg' }));
+        const blob = new Blob([buf], { type: type || 'image/jpeg' });
+        item.url = URL.createObjectURL(blob);
+        if (window.siteOnline) item.online = await window.siteOnline.check(item, blob);
       }
     } catch (e) {
       item.error = String(e.message || e);
